@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow-x:hidden;
+text-align:center;
+}
+
+/* Falling Hearts */
+
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall linear forwards;
+z-index:999;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* Header */
+
+header{
+padding:50px 20px;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:4rem;
+color:#ff0066;
+}
+
+.subtitle{
+font-size:1.3rem;
+margin-top:10px;
+}
+
+/* Countdown */
+
+.countdown{
+margin:30px auto;
+background:white;
+padding:20px;
+width:90%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+#timer{
+font-size:2rem;
+color:#ff0066;
+font-weight:bold;
+}
+
+/* Slideshow */
+
+.slider{
+width:300px;
+height:400px;
+margin:auto;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.active{
+opacity:1;
+}
+
+/* Buttons */
+
+.btn{
+padding:15px 30px;
+background:#ff0066;
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* Letter Popup */
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:600px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+z-index:1000;
+}
+
+.popup h2{
+color:#ff0066;
+margin-bottom:10px;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:25px;
+}
+
+/* Fireworks Canvas */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+footer{
+padding:30px;
+color:white;
+font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="c:\Users\ASUS LAPTOP\OneDrive\Desktop\WhatsApp Audio 2026-06-20 at 6.08.56 PM.mpeg" loop>
+    <source src="c:\Users\ASUS LAPTOP\OneDrive\Desktop\WhatsApp Audio 2026-06-20 at 6.08.56 PM.mpeg" type="c:\Users\ASUS LAPTOP\OneDrive\Desktop\WhatsApp Audio 2026-06-20 at 6.08.56 PM.mpeg">
+</audio>
+
+<header>
+
+<h1>Happy Birthday My Love ❤️</h1>
+
+<p class="subtitle">
+To The Most Beautiful Girl In My Life 💖
+</p>
+
+</header>
+
+<div class="countdown">
+
+<h2>🎂 Countdown To Your Birthday</h2>
+
+<div id="timer"></div>
+
+</div>
+
+<br>
+
+<div class="slider">
+
+<div class="slide active">
+<img src="c:\Users\ASUS LAPTOP\Downloads\WhatsApp Image 2026-06-20 at 5.47.05 PM.jpeg">
+</div>
+
+<div class="slide">
+<img src="c:\Users\ASUS LAPTOP\Downloads\WhatsApp Image 2026-06-20 at 5.47.04 PM.jpeg">
+</div>
+
+<div class="slide">
+<img src="c:\Users\ASUS LAPTOP\Downloads\WhatsApp Image 2026-06-20 at 5.49.24 PM.jpeg">
+</div>
+
+<div class="slide">
+<img src="c:\Users\ASUS LAPTOP\Downloads\WhatsApp Image 2026-06-20 at 5.32.47 PM.jpeg">
+</div>
+
+<div class="slide">
+<img src="c:\Users\ASUS LAPTOP\Downloads\Screenshot 2026-06-20 173713.jpg">
+</div>
+
+</div>
+
+<br><br>
+
+<button class="btn" onclick="openLetter()">
+💌 Open Love Letter
+</button>
+
+<button class="btn" onclick="showSurprise()">
+🎁 Surprise
+</button>
+
+<div class="popup" id="popup">
+
+<span class="close" onclick="closeLetter()">✖</span>
+
+<h2>My Love ❤️</h2>
+
+<p>
+
+Happy Birthday, My Princess 👑❤️
+
+You are the best thing that ever happened to me.
+
+Every smile of yours brightens my day and every moment with you becomes a beautiful memory.
+
+I promise to love you, support you and stand beside you through every chapter of life.
+
+May your birthday be filled with happiness, laughter and endless love.
+
+I Love You Forever ❤️
+
+</p>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<footer>
+Made With ❤️ Just For You
+</footer>
+
+<script>
+
+/* Falling Hearts */
+
+function createHeart(){
+
+const heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDuration=
+Math.random()*3+3+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,300);
+
+/* Countdown */
+
+const birthday =
+new Date("2026-06-21 00:00:00");
+
+setInterval(()=>{
+
+const now=new Date();
+
+const diff=birthday-now;
+
+const days=Math.floor(diff/(1000*60*60*24));
+
+const hrs=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+
+const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+
+const sec=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML=
+`${days}d ${hrs}h ${mins}m ${sec}s`;
+
+},1000);
+
+/* Slideshow */
+
+let slides=document.querySelectorAll('.slide');
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove('active');
+
+current=(current+1)%slides.length;
+
+slides[current].classList.add('active');
+
+},3000);
+
+/* Letter */
+
+function openLetter(){
+document.getElementById("popup").style.display="block";
+}
+
+function closeLetter(){
+document.getElementById("popup").style.display="none";
+}
+
+/* Surprise */
+
+function showSurprise(){
+
+alert("❤️ Happy Birthday My Love ❤️");
+
+fireworks();
+
+}
+
+/* Fireworks */
+
+const canvas =
+document.getElementById('fireworks');
+
+const ctx =
+canvas.getContext('2d');
+
+canvas.width=
+window.innerWidth;
+
+canvas.height=
+window.innerHeight;
+
+function fireworks(){
+
+for(let i=0;i<100;i++){
+
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height;
+
+ctx.beginPath();
+
+ctx.arc(x,y,4,0,Math.PI*2);
+
+ctx.fillStyle=
+`hsl(${Math.random()*360},100%,50%)`;
+
+ctx.fill();
+
+}
+
+setTimeout(()=>{
+ctx.clearRect(
+0,0,
+canvas.width,
+canvas.height
+);
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
